@@ -13,6 +13,7 @@
         <module>kafka-realtime-projects-producer</module>
         <module>kafka-real-time-ssl</module>
         <module>kafka-realtime-projects-consumer</module>
+        <module>kafka-birthday-greetings</module>
     </modules>
 
     <properties>

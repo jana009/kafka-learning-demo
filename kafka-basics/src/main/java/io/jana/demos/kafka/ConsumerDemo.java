@@ -28,7 +28,7 @@ public class ConsumerDemo {
         properties.setProperty("value.deserializer", StringDeserializer.class.getName());
         properties.setProperty("group.id","my-java-toynew-group");
         properties.put("enable.auto.commit", "true");
-        properties.setProperty("auto-offset-reset","earliest");
+        properties.setProperty("auto.offset.reset","earliest");
 
         KafkaConsumer<String,String> consumer = new KafkaConsumer<String,String>(properties);
         consumer.subscribe(List.of("toyys"));
@@ -39,6 +39,7 @@ public class ConsumerDemo {
             ConsumerRecords<String, String> consumerRecords =  consumer.poll(Duration.ofMillis(1000));
 
           consumerRecords.forEach(record->{
+              System.out.println(record.key() + " "+record.value());
               logger.info("Key {} Value{} Partitions {} Offsets{} ",record.key(),record.value(),record.partition(),record.offset());
           });
 
